@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Consultoria Agro">
+<meta name="theme-color" content="#1565C0">
+<title>Consultoria Agro</title>
+
+<style>
+:root {
+  /* Azul Samsung / Petróleo */
+  --blue-samsung: #1565C0;
+  --blue-dark:    #0D47A1;
+  --blue-mid:     #1976D2;
+  --blue-light:   #E3F2FD;
+  --teal:         #00695C;
+  --teal-light:   #E0F2F1;
+
+  /* Prata / Cinzas iOS */
+  --silver:       #B0BEC5;
+  --silver-light: #ECEFF1;
+  --gray-50:      #FAFAFA;
+  --gray-100:     #F5F5F7;
+  --gray-200:     #E5E5EA;
+  --gray-300:     #D1D1D6;
+  --gray-500:     #AEAEB2;
+  --gray-600:     #8E8E93;
+  --gray-900:     #1C1C1E;
+
+  /* Funcionais */
+  --success:      #34C759;
+  --success-bg:   #D1FAE5;
+  --warning:      #FF9500;
+  --warning-bg:   #FFF3CD;
+  --danger:       #FF3B30;
+  --danger-bg:    #FEE2E2;
+
+  /* Texto petróleo */
+  --text-primary:   #0D3349;
+  --text-secondary: #346078;
+  --text-muted:     #8E8E93;
+
+  /* Layout */
+  --radius:    12px;
+  --radius-sm: 8px;
+  --radius-xs: 6px;
+  --shadow:    0 1px 3px rgba(0,0,0,0.10), 0 1px 2px rgba(0,0,0,0.06);
+  --shadow-md: 0 4px 12px rgba(21,101,192,0.15);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Arial, sans-serif;
+  background: var(--gray-100);
+  color: var(--text-primary);
+  font-size: 14px;
+  line-height: 1.4;
+  min-height: 100vh;
+  padding-bottom: 80px;
+}
+
+/* ── HEADER ── */
+.app-header {
+  background: linear-gradient(135deg, var(--blue-samsung) 0%, var(--blue-dark) 100%);
+  padding: 14px 16px 10px;
+  position: sticky; top: 0; z-index: 100;
+  box-shadow: 0 2px 8px rgba(13,71,161,0.3);
+}
+.app-header h1 {
+  color: white; font-size: 17px; font-weight: 700; letter-spacing: -0.3px;
+}
+.app-header p {
+  color: rgba(255,255,255,0.7); font-size: 11px; margin-top: 1px;
+}
+
+/* ── TAB BAR ── */
+.tab-bar {
+  display: flex;
+  background: white;
+  border-top: 1px solid var(--gray-200);
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 100;
+}
+.tab-btn {
+  flex: 1; background: none; border: none; cursor: pointer;
+  padding: 8px 4px 10px;
+  display: flex; flex-direction: column; align-items: center; gap: 3px;
+  color: var(--gray-500); transition: color 0.2s;
+  font-size: 10px; font-weight: 500;
+}
+.tab-btn svg { width: 22px; height: 22px; }
+.tab-btn.active { color: var(--blue-samsung); }
+.tab-indicator { width: 20px; height: 2px; background: var(--blue-samsung); border-radius: 1px; display: none; }
+.tab-btn.active .tab-indicator { display: block; }
+
+/* ── PAGES ── */
+.page { display: none; padding: 12px 12px 0; }
+.page.active { display: block; }
+
+/* ── SECTION LABEL ── */
+.section-label {
+  font-size: 11px; font-weight: 600; color: var(--text-secondary);
+  text-transform: uppercase; letter-spacing: 0.5px;
+  margin: 16px 0 6px 4px;
+}
+.section-label:first-child { margin-top: 4px; }
+
+/* ── CARD INLINE ── */
+.card {
+  background: white;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  margin-bottom: 1px;
+}
+.card + .card { border-top: none; }
+.card-group { border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); margin-bottom: 12px; }
+.card-group .card { border-radius: 0; box-shadow: none; margin-bottom: 0; border-bottom: 1px solid var(--gray-100); }
+.card-group .card:last-child { border-bottom: none; }
+.card-group .card:first-child { border-radius: var(--radius) var(--radius) 0 0; }
+.card-group .card:last-child { border-radius: 0 0 var(--radius) var(--radius); }
+.card-group .card:only-child { border-radius: var(--radius); }
+
+/* ── FIELD ROW (inline card) ── */
+.field-row {
+  display: flex; align-items: center;
+  padding: 11px 14px; gap: 10px; background: white;
+}
+.field-row label {
+  font-size: 13px; font-weight: 500; color: var(--text-primary);
+  flex: 1; white-space: nowrap;
+}
+.field-row .field-unit { font-size: 12px; color: var(--text-muted); white-space: nowrap; }
+.field-row input, .field-row select {
+  text-align: right; border: none; outline: none;
+  font-size: 14px; font-weight: 600; color: var(--blue-samsung);
+  background: transparent; width: 100px; font-variant-numeric: tabular-nums;
+  font-family: inherit;
+}
+.field-row select { width: auto; color: var(--blue-samsung); cursor: pointer; }
+input[type=number]::-webkit-inner-spin-button { -webkit-appearance: none; }
+
+/* ── METRIC CARD ── */
+.metric-row {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 8px; margin-bottom: 12px;
+}
+.metric-card {
+  background: white; border-radius: var(--radius);
+  padding: 12px 14px; box-shadow: var(--shadow);
+}
+.metric-card .m-label { font-size: 10px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.4px; }
+.metric-card .m-value { font-size: 20px; font-weight: 700; color: var(--text-primary); margin-top: 2px; font-variant-numeric: tabular-nums; line-height: 1; }
+.metric-card .m-sub { font-size: 11px; color: var(--text-secondary); margin-top: 3px; }
+.metric-card.accent { background: linear-gradient(135deg, var(--blue-samsung) 0%, var(--blue-dark) 100%); }
+.metric-card.accent .m-label { color: rgba(255,255,255,0.7); }
+.metric-card.accent .m-value { color: white; }
+.metric-card.accent .m-sub { color: rgba(255,255,255,0.8); }
+.metric-card.success-card { background: linear-gradient(135deg, #00897B 0%, var(--teal) 100%); }
+.metric-card.success-card .m-label { color: rgba(255,255,255,0.7); }
+.metric-card.success-card .m-value { color: white; }
+.metric-card.success-card .m-sub { color: rgba(255,255,255,0.8); }
+
+/* ── STATUS BADGE ── */
+.badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 8px; border-radius: 20px; font-size: 11px; font-weight: 600;
+}
+.badge.ok { background: var(--success-bg); color: #16A34A; }
+.badge.warn { background: var(--warning-bg); color: #92400E; }
+.badge.bad { background: var(--danger-bg); color: #991B1B; }
+
+/* ── VIABILITY BAR ── */
+.viab-bar { background: var(--gray-100); border-radius: 4px; height: 5px; margin-top: 6px; overflow: hidden; }
+.viab-fill { height: 100%; border-radius: 4px; transition: width 0.5s ease; }
+.viab-fill.ok { background: var(--success); }
+.viab-fill.warn { background: var(--warning); }
+.viab-fill.bad { background: var(--danger); }
+
+/* ── CLIENTE CARD ── */
+.client-card {
+  background: white; border-radius: var(--radius);
+  box-shadow: var(--shadow); padding: 12px 14px;
+  margin-bottom: 8px; cursor: pointer;
+  transition: box-shadow 0.2s;
+}
+.client-card:active { box-shadow: var(--shadow-md); }
+.client-card .cc-head { display: flex; align-items: center; justify-content: space-between; }
+.client-card .cc-name { font-size: 15px; font-weight: 700; color: var(--text-primary); }
+.client-card .cc-meta { font-size: 12px; color: var(--text-secondary); margin-top: 3px; }
+.client-card .cc-cost { font-size: 13px; font-weight: 700; color: var(--blue-samsung); }
+.client-card .cc-margin { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+/* ── ROTA CARD ── */
+.rota-card {
+  background: white; border-radius: var(--radius);
+  box-shadow: var(--shadow); padding: 12px 14px;
+  margin-bottom: 8px;
+}
+.rota-card .rc-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.rota-card .rc-name { font-size: 15px; font-weight: 700; color: var(--text-primary); }
+.rota-card .rc-km { font-size: 12px; color: var(--text-secondary); }
+
+/* ── STOPS TIMELINE ── */
+.stops-list { display: flex; flex-direction: column; gap: 0; }
+.stop-item { display: flex; gap: 10px; padding: 6px 0; }
+.stop-line { display: flex; flex-direction: column; align-items: center; }
+.stop-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--blue-samsung); flex-shrink: 0; margin-top: 3px; }
+.stop-dot.home { background: var(--teal); }
+.stop-dot.night { background: var(--warning); }
+.stop-connector { width: 2px; flex: 1; background: var(--gray-200); margin: 3px 0; min-height: 16px; }
+.stop-content { flex: 1; }
+.stop-city { font-size: 13px; font-weight: 600; color: var(--text-primary); }
+.stop-detail { font-size: 11px; color: var(--text-muted); }
+.stop-km-badge { font-size: 10px; color: var(--text-secondary); background: var(--gray-100); padding: 1px 6px; border-radius: 10px; align-self: flex-start; margin-top: 3px; }
+
+/* ── BUTTONS ── */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  border: none; cursor: pointer; font-family: inherit; border-radius: var(--radius-sm);
+  font-size: 14px; font-weight: 600; padding: 10px 16px; transition: all 0.2s;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--blue-samsung) 0%, var(--blue-dark) 100%);
+  color: white; box-shadow: 0 2px 8px rgba(21,101,192,0.3);
+}
+.btn-primary:active { transform: scale(0.98); }
+.btn-ghost { background: none; color: var(--blue-samsung); padding: 8px 4px; font-size: 13px; }
+.btn-danger { background: none; color: var(--danger); padding: 8px 4px; font-size: 13px; }
+.btn-sm { padding: 6px 12px; font-size: 12px; }
+.btn-block { width: 100%; }
+
+/* ── MODAL ── */
+.modal-overlay {
+  display: none; position: fixed; inset: 0;
+  background: rgba(0,0,0,0.4); backdrop-filter: blur(4px);
+  z-index: 200; align-items: flex-end;
+}
+.modal-overlay.open { display: flex; }
+.modal {
+  background: white; border-radius: 20px 20px 0 0;
+  width: 100%; max-height: 90vh; overflow-y: auto;
+  animation: slideUp 0.3s cubic-bezier(0.34,1.56,0.64,1);
+}
+@keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+.modal-handle { width: 36px; height: 4px; background: var(--gray-300); border-radius: 2px; margin: 10px auto 0; }
+.modal-header { padding: 14px 16px 12px; border-bottom: 1px solid var(--gray-100); display: flex; align-items: center; justify-content: space-between; }
+.modal-title { font-size: 16px; font-weight: 700; color: var(--text-primary); }
+.modal-body { padding: 12px 16px 24px; }
+
+/* ── EMPTY STATE ── */
+.empty { text-align: center; padding: 32px 16px; color: var(--text-muted); }
+.empty svg { opacity: 0.3; margin-bottom: 8px; }
+.empty p { font-size: 13px; }
+
+/* ── PAINEL CALENDÁRIO ── */
+.cal-month { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.cal-month h3 { font-size: 16px; font-weight: 700; color: var(--text-primary); }
+.saida-card {
+  background: white; border-radius: var(--radius); box-shadow: var(--shadow);
+  padding: 10px 14px; margin-bottom: 6px; border-left: 3px solid var(--blue-samsung);
+}
+.saida-card .sc-date { font-size: 11px; font-weight: 600; color: var(--text-secondary); text-transform: uppercase; }
+.saida-card .sc-rota { font-size: 14px; font-weight: 700; color: var(--text-primary); }
+.saida-card .sc-clients { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+.saida-card .sc-cost { font-size: 13px; font-weight: 700; color: var(--blue-samsung); margin-top: 6px; }
+
+/* ── INPUT STYLED ── */
+.input-field {
+  width: 100%; border: 1.5px solid var(--gray-200); border-radius: var(--radius-sm);
+  padding: 10px 12px; font-size: 14px; font-family: inherit; color: var(--text-primary);
+  background: var(--gray-50); outline: none; transition: border-color 0.2s;
+  margin-bottom: 10px;
+}
+.input-field:focus { border-color: var(--blue-samsung); background: white; }
+.input-label { font-size: 12px; font-weight: 600; color: var(--text-secondary); margin-bottom: 4px; display: block; }
+
+/* ── DIVIDER ── */
+.divider { height: 1px; background: var(--gray-100); margin: 0 14px; }
+
+/* ── COTAÇÃO SOJA BANNER ── */
+.soja-banner {
+  background: linear-gradient(135deg, #F9A825 0%, #F57F17 100%);
+  border-radius: var(--radius); padding: 10px 14px; margin-bottom: 12px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.soja-banner .sb-label { font-size: 11px; color: rgba(255,255,255,0.85); font-weight: 600; text-transform: uppercase; letter-spacing: 0.4px; }
+.soja-banner .sb-value { font-size: 18px; font-weight: 800; color: white; font-variant-numeric: tabular-nums; }
+.soja-banner .sb-edit { background: rgba(255,255,255,0.25); border: none; border-radius: 6px; color: white; font-size: 12px; font-weight: 600; padding: 5px 10px; cursor: pointer; font-family: inherit; }
+
+/* ── TOAST ── */
+.toast {
+  position: fixed; bottom: 88px; left: 50%; transform: translateX(-50%) translateY(20px);
+  background: var(--gray-900); color: white; padding: 10px 18px; border-radius: 20px;
+  font-size: 13px; font-weight: 500; opacity: 0; transition: all 0.3s; z-index: 300;
+  white-space: nowrap; pointer-events: none;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ── TOGGLE ── */
+.toggle-row { display: flex; align-items: center; justify-content: space-between; padding: 11px 14px; }
+.toggle-row label { font-size: 13px; font-weight: 500; color: var(--text-primary); }
+.toggle { position: relative; width: 44px; height: 26px; }
+.toggle input { opacity: 0; width: 0; height: 0; }
+.toggle-slider {
+  position: absolute; cursor: pointer; inset: 0;
+  background: var(--gray-300); border-radius: 13px; transition: 0.2s;
+}
+.toggle-slider:before {
+  content: ''; position: absolute; width: 20px; height: 20px;
+  left: 3px; bottom: 3px; background: white; border-radius: 50%; transition: 0.2s;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+.toggle input:checked + .toggle-slider { background: var(--blue-samsung); }
+.toggle input:checked + .toggle-slider:before { transform: translateX(18px); }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="app-header">
+  <h1>🌱 Consultoria Agro</h1>
+  <p>Calculadora de viabilidade de campo</p>
+</div>
+
+<!-- PAGES -->
+<div id="page-params" class="page active">
+  <!-- Cotação Soja Banner -->
+  <div class="soja-banner" style="margin-top:12px">
+    <div>
+      <div class="sb-label">Cotação Soja</div>
+      <div class="sb-value" id="soja-display">R$ 0,00 / sc</div>
+    </div>
+    <button class="sb-edit" onclick="promptSoja()">Atualizar</button>
+  </div>
+
+  <!-- Veículo -->
+  <div class="section-label">Veículo</div>
+  <div class="card-group">
+    <div class="field-row card">
+      <label>Consumo</label>
+      <input type="number" id="p-consumo" step="0.1" value="10">
+      <span class="field-unit">km/L</span>
+    </div>
+    <div class="divider"></div>
+    <div class="field-row card">
+      <label>Combustível</label>
+      <input type="number" id="p-combustivel" step="0.01" value="6.50">
+      <span class="field-unit">R$/L</span>
+    </div>
+    <div class="divider"></div>
+    <div class="field-row card">
+      <label>Manutenção</label>
+      <input type="number" id="p-manutencao" step="0.01" value="0.08">
+      <span class="field-unit">R$/km</span>
+    </div>
+    <div class="divider"></div>
+    <div class="field-row card">
+      <label>Seguro mensal</label>
+      <input type="number" id="p-seguro" step="10" value="200">
+      <span class="field-unit">R$/mês</span>
+    </div>
+    <div class="divider"></div>
+    <div class="field-row card">
+      <label>Km/mês médio</label>
+      <input type="number" id="p-kmmedio" step="100" value="3000">
+      <span class="field-unit">km</span>
+    </div>
+  </div>
+
+  <!-- Hora Técnica -->
+  <div class="section-label">Hora Técnica</div>
+  <div class="card-group">
+    <div class="field-row card">
+      <label>Valor da hora</label>
+      <input type="number" id="p-hora" step="5" value="120">
+      <span class="field-unit">R$/h</span>
+    </div>
+    <div class="divider"></div>
+    <div class="field-row card">
+      <label>Horas p/ visita</label>
+      <input type="number" id="p-horasvisita" step="0.5" value="3">
+      <span class="field-unit">h</span>
+    </div>
+  </div>
+
+  <!-- Diárias -->
+  <div class="section-label">Diárias de Campo</div>
+  <div class="card-group">
+    <div class="field-row card">
+      <label>Refeição (por dia)</label>
+      <input type="number" id="p-refeicao" step="5" value="60">
+      <span class="field-unit">R$</span>
+    </div>
+    <div class="divider"></div>
+    <div class="field-row card">
+      <label>Hospedagem (por noite)</label>
+      <input type="number" id="p-hospedagem" step="10" value="120">
+      <span class="field-unit">R$</span>
+    </div>
+  </div>
+
+  <!-- Overhead -->
+  <div class="section-label">Overhead Mensal</div>
+  <div class="card-group">
+    <div class="field-row card">
+      <label>Celular / internet</label>
+      <input type="number" id="p-celular" step="10" value="150">
+      <span class="field-unit">R$/mês</span>
+    </div>
+    <div class="divider"></div>
+    <div class="field-row card">
+      <label>Material técnico</label>
+      <input type="number" id="p-material" step="10" value="80">
+      <span class="field-unit">R$/mês</span>
+    </div>
+    <div class="divider"></div>
+    <div class="field-row card">
+      <label>Meta renda líquida</label>
+      <input type="number" id="p-meta" step="100" value="5000">
+      <span class="field-unit">R$/mês</span>
+    </div>
+  </div>
+
+  <!-- Padrão cobrança -->
+  <div class="section-label">Cobrança Padrão</div>
+  <div class="card-group">
+    <div class="field-row card">
+      <label>Sacas por ha</label>
+      <input type="number" id="p-sacas-ha" step="0.05" value="0.5">
+      <span class="field-unit">sc/ha</span>
+    </div>
+    <div class="divider"></div>
+    <div class="field-row card">
+      <label>Ciclo contrato</label>
+      <select id="p-ciclo">
+        <option value="12">Anual</option>
+        <option value="6">Semestral</option>
+        <option value="4">4 meses</option>
+      </select>
+    </div>
+  </div>
+
+  <button class="btn btn-primary btn-block" style="margin-top:4px;margin-bottom:8px" onclick="saveParams()">Salvar Parâmetros</button>
+</div>
+
+<!-- PAGE CLIENTES -->
+<div id="page-clientes" class="page">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-top:12px;margin-bottom:4px">
+    <span class="section-label" style="margin:0">Clientes</span>
+    <button class="btn btn-ghost btn-sm" onclick="openClienteModal()">+ Novo</button>
+  </div>
+  <div id="clientes-list"></div>
+  <div id="clientes-empty" class="empty" style="display:none">
+    <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0"/></svg>
+    <p>Nenhum cliente cadastrado</p>
+  </div>
+</div>
+
+<!-- PAGE ROTAS -->
+<div id="page-rotas" class="page">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-top:12px;margin-bottom:4px">
+    <span class="section-label" style="margin:0">Rotas</span>
+    <button class="btn btn-ghost btn-sm" onclick="openRotaModal()">+ Nova</button>
+  </div>
+  <div id="rotas-list"></div>
+  <div id="rotas-empty" class="empty" style="display:none">
+    <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
+    <p>Nenhuma rota cadastrada</p>
+  </div>
+</div>
+
+<!-- PAGE PAINEL -->
+<div id="page-painel" class="page">
+  <div id="painel-content"></div>
+</div>
+
+<!-- ═══ TAB BAR ═══ -->
+<nav class="tab-bar">
+  <button class="tab-btn active" onclick="goPage('params',this)">
+    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><circle cx="12" cy="12" r="3"/></svg>
+    <div class="tab-indicator"></div>
+    Parâmetros
+  </button>
+  <button class="tab-btn" onclick="goPage('clientes',this)">
+    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+    <div class="tab-indicator"></div>
+    Clientes
+  </button>
+  <button class="tab-btn" onclick="goPage('rotas',this)">
+    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
+    <div class="tab-indicator"></div>
+    Rotas
+  </button>
+  <button class="tab-btn" onclick="goPage('painel',this)">
+    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+    <div class="tab-indicator"></div>
+    Painel
+  </button>
+</nav>
+
+<!-- ═══ MODAL CLIENTE ═══ -->
+<div class="modal-overlay" id="modal-cliente">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-header">
+      <span class="modal-title" id="modal-cliente-title">Novo Cliente</span>
+      <button class="btn btn-ghost" onclick="closeModal('modal-cliente')">Fechar</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="edit-cliente-id">
+      <label class="input-label">Nome do produtor</label>
+      <input class="input-field" id="c-nome" type="text" placeholder="Ex: João da Silva">
+      <label class="input-label">Município</label>
+      <input class="input-field" id="c-cidade" type="text" placeholder="Ex: Pedro Afonso - TO">
+      <label class="input-label">Área total (ha)</label>
+      <input class="input-field" id="c-area" type="number" placeholder="0">
+      <label class="input-label">Rota</label>
+      <select class="input-field" id="c-rota"></select>
+      <label class="input-label">Frequência de visitas</label>
+      <select class="input-field" id="c-freq">
+        <option value="4">Semanal (4x/mês)</option>
+        <option value="2" selected>Quinzenal (2x/mês)</option>
+        <option value="1">Mensal (1x/mês)</option>
+        <option value="0.5">Bimestral</option>
+        <option value="custom">Por estádio fenológico</option>
+      </select>
+      <label class="input-label">Sacas/ha cobradas</label>
+      <input class="input-field" id="c-sacas" type="number" step="0.05" placeholder="0.5">
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-primary" style="flex:1" onclick="saveCliente()">Salvar</button>
+        <button class="btn btn-danger" id="btn-del-cliente" style="display:none" onclick="deleteCliente()">Excluir</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ MODAL ROTA ═══ -->
+<div class="modal-overlay" id="modal-rota">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-header">
+      <span class="modal-title">Nova Rota</span>
+      <button class="btn btn-ghost" onclick="closeModal('modal-rota')">Fechar</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="edit-rota-id">
+      <label class="input-label">Nome da rota</label>
+      <input class="input-field" id="r-nome" type="text" placeholder="Ex: Rota Norte">
+      <label class="input-label">Cidade base (saída)</label>
+      <input class="input-field" id="r-base" type="text" placeholder="Ex: Porto Nacional - TO">
+
+      <div class="section-label" style="margin-top:4px">Paradas (em ordem)</div>
+      <div id="stops-container"></div>
+      <button class="btn btn-ghost" style="width:100%;margin-bottom:12px" onclick="addStop()">+ Adicionar parada</button>
+
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-primary" style="flex:1" onclick="saveRota()">Salvar Rota</button>
+        <button class="btn btn-danger" id="btn-del-rota" style="display:none" onclick="deleteRota()">Excluir</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ TOAST ═══ -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ─── STORAGE KEY ───
+const KEY = 'consultoria_agro_v1';
+
+// ─── STATE ───
+let state = {
+  params: {
+    consumo: 10, combustivel: 6.50, manutencao: 0.08, seguro: 200, kmmedio: 3000,
+    hora: 120, horasvisita: 3,
+    refeicao: 60, hospedagem: 120,
+    celular: 150, material: 80, meta: 5000,
+    sacasHa: 0.5, ciclo: 12,
+    cotacaoSoja: 130
+  },
+  clientes: [],
+  rotas: []
+};
+
+// ─── LOAD ───
+function load() {
+  const saved = localStorage.getItem(KEY);
+  if (saved) {
+    try { state = { ...state, ...JSON.parse(saved) }; } catch(e) {}
+  }
+  applyParamsToUI();
+  renderSojaBanner();
+}
+
+function save() {
+  localStorage.setItem(KEY, JSON.stringify(state));
+}
+
+// ─── APPLY PARAMS ───
+function applyParamsToUI() {
+  const p = state.params;
+  document.getElementById('p-consumo').value = p.consumo;
+  document.getElementById('p-combustivel').value = p.combustivel;
+  document.getElementById('p-manutencao').value = p.manutencao;
+  document.getElementById('p-seguro').value = p.seguro;
+  document.getElementById('p-kmmedio').value = p.kmmedio;
+  document.getElementById('p-hora').value = p.hora;
+  document.getElementById('p-horasvisita').value = p.horasvisita;
+  document.getElementById('p-refeicao').value = p.refeicao;
+  document.getElementById('p-hospedagem').value = p.hospedagem;
+  document.getElementById('p-celular').value = p.celular;
+  document.getElementById('p-material').value = p.material;
+  document.getElementById('p-meta').value = p.meta;
+  document.getElementById('p-sacas-ha').value = p.sacasHa;
+  document.getElementById('p-ciclo').value = p.ciclo;
+}
+
+function saveParams() {
+  state.params = {
+    ...state.params,
+    consumo: +document.getElementById('p-consumo').value,
+    combustivel: +document.getElementById('p-combustivel').value,
+    manutencao: +document.getElementById('p-manutencao').value,
+    seguro: +document.getElementById('p-seguro').value,
+    kmmedio: +document.getElementById('p-kmmedio').value,
+    hora: +document.getElementById('p-hora').value,
+    horasvisita: +document.getElementById('p-horasvisita').value,
+    refeicao: +document.getElementById('p-refeicao').value,
+    hospedagem: +document.getElementById('p-hospedagem').value,
+    celular: +document.getElementById('p-celular').value,
+    material: +document.getElementById('p-material').value,
+    meta: +document.getElementById('p-meta').value,
+    sacasHa: +document.getElementById('p-sacas-ha').value,
+    ciclo: +document.getElementById('p-ciclo').value
+  };
+  save();
+  toast('Parâmetros salvos ✓');
+}
+
+// ─── SOJA BANNER ───
+function renderSojaBanner() {
+  document.getElementById('soja-display').textContent =
+    'R$ ' + state.params.cotacaoSoja.toFixed(2).replace('.', ',') + ' / sc';
+}
+
+function promptSoja() {
+  const v = prompt('Cotação da soja (R$/sc 60kg):', state.params.cotacaoSoja);
+  if (v !== null && !isNaN(+v) && +v > 0) {
+    state.params.cotacaoSoja = +v;
+    save();
+    renderSojaBanner();
+    toast('Cotação atualizada ✓');
+  }
+}
+
+// ─── CALC CUSTO/KM ───
+function custoPorKm() {
+  const p = state.params;
+  const combustivel = p.combustivel / p.consumo;
+  const seguroKm = p.kmmedio > 0 ? p.seguro / p.kmmedio : 0;
+  return combustivel + p.manutencao + seguroKm;
+}
+
+// ─── CALC CLIENTE ───
+function calcCliente(c) {
+  const p = state.params;
+  const rota = state.rotas.find(r => r.id === c.rotaId);
+
+  // km da rota ÷ clientes da rota ponderado por área
+  let kmRateado = 0;
+  if (rota) {
+    const totalKm = rota.stops.reduce((s, st) => s + (st.km || 0), 0) * 2; // ida+volta
+    const clientesRota = state.clientes.filter(cl => cl.rotaId === rota.id);
+    const totalHaRota = clientesRota.reduce((s, cl) => s + (cl.area || 0), 0);
+    const pesoProporcional = totalHaRota > 0 ? (c.area || 0) / totalHaRota : 0;
+    const noitesRota = rota.stops.filter(s => s.noite).length;
+
+    // Visitas por mês
+    const visitas = c.freq || 2;
+    kmRateado = (totalKm * pesoProporcional) * visitas;
+
+    const custoComb = kmRateado * custoPorKm();
+    const custoNoites = (noitesRota * pesoProporcional * visitas) * p.hospedagem;
+    const custoDias = (rota.stops.length > 0 ? Math.ceil(rota.stops.length / 3) : 1) * visitas * p.refeicao * pesoProporcional;
+    const custoHora = p.horasvisita * visitas * p.hora;
+    const overhead = (p.celular + p.material) / Math.max(state.clientes.length, 1);
+
+    const custoMes = custoComb + custoNoites + custoDias + custoHora + overhead;
+
+    // Receita
+    const sacas = (c.sacas || p.sacasHa) * (c.area || 0);
+    const receitaTotal = sacas * p.cotacaoSoja;
+    const receitaMes = receitaTotal / (p.ciclo || 12);
+
+    const margem = receitaMes - custoMes;
+    const ratio = custoMes > 0 ? receitaMes / custoMes : 0;
+
+    return { custoMes, receitaMes, margem, ratio, sacas, kmRateado, visitas };
+  }
+
+  // Sem rota atribuída
+  const visitas = c.freq || 2;
+  const custoHora = p.horasvisita * visitas * p.hora;
+  const overhead = (p.celular + p.material) / Math.max(state.clientes.length, 1);
+  const custoMes = custoHora + overhead;
+  const sacas = (c.sacas || p.sacasHa) * (c.area || 0);
+  const receitaMes = (sacas * p.cotacaoSoja) / (p.ciclo || 12);
+  const margem = receitaMes - custoMes;
+  const ratio = custoMes > 0 ? receitaMes / custoMes : 0;
+  return { custoMes, receitaMes, margem, ratio, sacas, kmRateado: 0, visitas };
+}
+
+// ─── RENDER CLIENTES ───
+function renderClientes() {
+  const list = document.getElementById('clientes-list');
+  const empty = document.getElementById('clientes-empty');
+  list.innerHTML = '';
+
+  if (state.clientes.length === 0) { empty.style.display = ''; return; }
+  empty.style.display = 'none';
+
+  // Sort por margem desc
+  const sorted = [...state.clientes].sort((a,b) => {
+    const ca = calcCliente(a), cb = calcCliente(b);
+    return cb.margem - ca.margem;
+  });
+
+  sorted.forEach(c => {
+    const calc = calcCliente(c);
+    const rota = state.rotas.find(r => r.id === c.rotaId);
+    const rotaName = rota ? rota.nome : 'Sem rota';
+    const freqLabel = { 4:'Semanal', 2:'Quinzenal', 1:'Mensal', 0.5:'Bimestral' }[c.freq] || 'Custom';
+
+    const badge = calc.ratio >= 1.3
+      ? `<span class="badge ok">✓ Viável</span>`
+      : calc.ratio >= 0.9
+      ? `<span class="badge warn">⚠ Limite</span>`
+      : `<span class="badge bad">✗ Inviável</span>`;
+
+    const barClass = calc.ratio >= 1.3 ? 'ok' : calc.ratio >= 0.9 ? 'warn' : 'bad';
+    const barPct = Math.min(calc.ratio * 50, 100);
+
+    const div = document.createElement('div');
+    div.className = 'client-card';
+    div.innerHTML = `
+      <div class="cc-head">
+        <div>
+          <div class="cc-name">${c.nome}</div>
+          <div class="cc-meta">${c.cidade} · ${c.area} ha · ${freqLabel} · ${rotaName}</div>
+        </div>
+        ${badge}
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:8px">
+        <div>
+          <div style="font-size:10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.4px">Custo/mês</div>
+          <div class="cc-cost">${fmt(calc.custoMes)}</div>
+        </div>
+        <div style="text-align:right">
+          <div style="font-size:10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.4px">Receita/mês</div>
+          <div style="font-size:13px;font-weight:700;color:var(--teal)">${fmt(calc.receitaMes)}</div>
+        </div>
+        <div style="text-align:right">
+          <div style="font-size:10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.4px">Margem/mês</div>
+          <div style="font-size:13px;font-weight:700;color:${calc.margem >= 0 ? 'var(--teal)' : 'var(--danger)'}">${fmt(calc.margem)}</div>
+        </div>
+      </div>
+      <div class="viab-bar"><div class="viab-fill ${barClass}" style="width:${barPct}%"></div></div>
+      <div class="cc-margin">${calc.sacas.toFixed(0)} sc/ciclo · ${calc.visitas}x/mês · ${calc.kmRateado.toFixed(0)} km rateado/mês</div>
+    `;
+    div.addEventListener('click', () => openClienteModal(c));
+    list.appendChild(div);
+  });
+}
+
+// ─── RENDER ROTAS ───
+function renderRotas() {
+  const list = document.getElementById('rotas-list');
+  const empty = document.getElementById('rotas-empty');
+  list.innerHTML = '';
+
+  if (state.rotas.length === 0) { empty.style.display = ''; return; }
+  empty.style.display = 'none';
+
+  state.rotas.forEach(r => {
+    const totalKm = r.stops.reduce((s, st) => s + (st.km || 0), 0);
+    const noites = r.stops.filter(s => s.noite).length;
+    const clientesRota = state.clientes.filter(c => c.rotaId === r.id);
+
+    const stopsHtml = r.stops.map((stop, i) => {
+      const isLast = i === r.stops.length - 1;
+      return `
+        <div class="stop-item">
+          <div class="stop-line">
+            <div class="stop-dot ${stop.noite ? 'night' : ''}"></div>
+            ${!isLast ? '<div class="stop-connector"></div>' : ''}
+          </div>
+          <div class="stop-content">
+            <div class="stop-city">${stop.cidade}</div>
+            <div class="stop-detail">${clientesRota.filter(c => c.cidade.toLowerCase().includes(stop.cidade.toLowerCase())).map(c => c.nome).join(', ') || '—'}${stop.noite ? ' · 🌙 Pernoite' : ''}</div>
+          </div>
+          <div class="stop-km-badge">+${stop.km} km</div>
+        </div>`;
+    }).join('');
+
+    const div = document.createElement('div');
+    div.className = 'rota-card';
+    div.innerHTML = `
+      <div class="rc-head">
+        <div>
+          <div class="rc-name">${r.nome}</div>
+          <div class="rc-km">📍 ${r.base} → ${totalKm * 2} km ida+volta · ${noites} noite(s)</div>
+        </div>
+        <button class="btn btn-ghost btn-sm" onclick="openRotaModal(${JSON.stringify(r).replace(/"/g,'&quot;')})">Editar</button>
+      </div>
+      <div class="stops-list">
+        <div class="stop-item">
+          <div class="stop-line">
+            <div class="stop-dot home"></div>
+            <div class="stop-connector"></div>
+          </div>
+          <div class="stop-content"><div class="stop-city">${r.base}</div><div class="stop-detail">Ponto de saída</div></div>
+        </div>
+        ${stopsHtml}
+      </div>
+      <div style="margin-top:8px;font-size:11px;color:var(--text-muted)">${clientesRota.length} cliente(s) nesta rota · Custo/km: ${fmtKm(custoPorKm())}</div>
+    `;
+    list.appendChild(div);
+  });
+}
+
+// ─── RENDER PAINEL ───
+function renderPainel() {
+  const p = state.params;
+  const content = document.getElementById('painel-content');
+  if (state.clientes.length === 0) {
+    content.innerHTML = '<div class="empty" style="margin-top:32px"><p>Cadastre clientes para ver o painel</p></div>';
+    return;
+  }
+
+  const totals = state.clientes.reduce((acc, c) => {
+    const calc = calcCliente(c);
+    acc.custoTotal += calc.custoMes;
+    acc.receitaTotal += calc.receitaMes;
+    acc.margemTotal += calc.margem;
+    acc.sacas += calc.sacas;
+    return acc;
+  }, { custoTotal: 0, receitaTotal: 0, margemTotal: 0, sacas: 0 });
+
+  const totalOverhead = p.celular + p.material;
+  const totalNecessario = totals.custoTotal + p.meta;
+  const cobertura = totals.receitaTotal > 0
+    ? Math.round((totals.receitaTotal / totalNecessario) * 100) : 0;
+
+  const barClass = cobertura >= 100 ? 'ok' : cobertura >= 80 ? 'warn' : 'bad';
+
+  // Sacas mínimas ponto de equilíbrio
+  const sacasMin = p.cotacaoSoja > 0 ? Math.ceil(totals.custoTotal / p.cotacaoSoja) : 0;
+
+  const now = new Date();
+  const mesNome = now.toLocaleString('pt-BR', { month: 'long', year: 'numeric' });
+
+  content.innerHTML = `
+    <div style="margin-top:12px">
+      <div class="metric-row">
+        <div class="metric-card accent">
+          <div class="m-label">Receita/mês</div>
+          <div class="m-value">${fmtShort(totals.receitaTotal)}</div>
+          <div class="m-sub">${totals.sacas.toFixed(0)} sc/ciclo</div>
+        </div>
+        <div class="metric-card ${totals.margemTotal >= 0 ? 'success-card' : ''}">
+          <div class="m-label">Margem/mês</div>
+          <div class="m-value" style="${totals.margemTotal < 0 ? 'color:var(--danger)' : ''}">${fmtShort(totals.margemTotal)}</div>
+          <div class="m-sub">${totals.margemTotal >= 0 ? 'positiva' : 'negativa'}</div>
+        </div>
+      </div>
+      <div class="metric-row">
+        <div class="metric-card">
+          <div class="m-label">Custo total/mês</div>
+          <div class="m-value">${fmtShort(totals.custoTotal)}</div>
+          <div class="m-sub">${state.clientes.length} cliente(s)</div>
+        </div>
+        <div class="metric-card">
+          <div class="m-label">Cobertura da meta</div>
+          <div class="m-value" style="color:var(--${barClass==='ok'?'teal':barClass==='warn'?'warning':'danger'})">${cobertura}%</div>
+          <div class="m-sub">meta: ${fmtShort(p.meta)}/mês</div>
+        </div>
+      </div>
+
+      <!-- Barra de cobertura -->
+      <div class="card-group" style="margin-bottom:12px">
+        <div class="card" style="padding:12px 14px">
+          <div style="display:flex;justify-content:space-between;margin-bottom:6px">
+            <span style="font-size:12px;font-weight:600;color:var(--text-secondary)">Cobertura total</span>
+            <span style="font-size:12px;font-weight:700;color:var(--text-primary)">${fmt(totals.receitaTotal)} / ${fmt(totalNecessario)}</span>
+          </div>
+          <div class="viab-bar" style="height:7px">
+            <div class="viab-fill ${barClass}" style="width:${Math.min(cobertura,100)}%"></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;margin-top:4px">
+            <span style="font-size:10px;color:var(--text-muted)">Ponto de equilíbrio: ${sacasMin} sc</span>
+            <span style="font-size:10px;color:var(--text-muted)">Overhead: ${fmt(totalOverhead)}/mês</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Resumo por cliente -->
+      <div class="section-label">Ranking de Clientes</div>
+      <div class="card-group">
+        ${[...state.clientes].sort((a,b) => calcCliente(b).margem - calcCliente(a).margem).map((c, i) => {
+          const calc = calcCliente(c);
+          const icon = calc.ratio >= 1.3 ? '🟢' : calc.ratio >= 0.9 ? '🟡' : '🔴';
+          return `
+            <div class="field-row card" style="cursor:default">
+              <label style="font-size:13px">${icon} ${c.nome}<br><span style="font-size:11px;font-weight:400;color:var(--text-muted)">${c.area} ha · ${c.cidade}</span></label>
+              <div style="text-align:right">
+                <div style="font-size:13px;font-weight:700;color:${calc.margem>=0?'var(--teal)':'var(--danger)'}">${fmt(calc.margem)}/mês</div>
+                <div style="font-size:10px;color:var(--text-muted)">${calc.ratio.toFixed(2)}x cobertura</div>
+              </div>
+            </div>`;
+        }).join('')}
+      </div>
+    </div>`;
+}
+
+// ─── MODAL CLIENTE ───
+function openClienteModal(c = null) {
+  document.getElementById('edit-cliente-id').value = c ? c.id : '';
+  document.getElementById('modal-cliente-title').textContent = c ? 'Editar Cliente' : 'Novo Cliente';
+  document.getElementById('c-nome').value = c ? c.nome : '';
+  document.getElementById('c-cidade').value = c ? c.cidade : '';
+  document.getElementById('c-area').value = c ? c.area : '';
+  document.getElementById('c-freq').value = c ? c.freq : 2;
+  document.getElementById('c-sacas').value = c ? c.sacas : state.params.sacasHa;
+  document.getElementById('btn-del-cliente').style.display = c ? 'inline-flex' : 'none';
+
+  // Populate rota select
+  const sel = document.getElementById('c-rota');
+  sel.innerHTML = '<option value="">— Sem rota —</option>' +
+    state.rotas.map(r => `<option value="${r.id}" ${c && c.rotaId === r.id ? 'selected' : ''}>${r.nome}</option>`).join('');
+
+  document.getElementById('modal-cliente').classList.add('open');
+}
+
+function saveCliente() {
+  const id = document.getElementById('edit-cliente-id').value || Date.now().toString();
+  const nome = document.getElementById('c-nome').value.trim();
+  if (!nome) { toast('Informe o nome'); return; }
+
+  const cliente = {
+    id,
+    nome,
+    cidade: document.getElementById('c-cidade').value.trim(),
+    area: +document.getElementById('c-area').value || 0,
+    rotaId: document.getElementById('c-rota').value || null,
+    freq: +document.getElementById('c-freq').value || 2,
+    sacas: +document.getElementById('c-sacas').value || state.params.sacasHa
+  };
+
+  const idx = state.clientes.findIndex(c => c.id === id);
+  if (idx >= 0) state.clientes[idx] = cliente;
+  else state.clientes.push(cliente);
+
+  save();
+  closeModal('modal-cliente');
+  renderClientes();
+  toast(idx >= 0 ? 'Cliente atualizado ✓' : 'Cliente adicionado ✓');
+}
+
+function deleteCliente() {
+  const id = document.getElementById('edit-cliente-id').value;
+  if (!confirm('Excluir este cliente?')) return;
+  state.clientes = state.clientes.filter(c => c.id !== id);
+  save();
+  closeModal('modal-cliente');
+  renderClientes();
+  toast('Cliente excluído');
+}
+
+// ─── MODAL ROTA ───
+let stopCount = 0;
+function openRotaModal(r = null) {
+  document.getElementById('edit-rota-id').value = r ? r.id : '';
+  document.getElementById('r-nome').value = r ? r.nome : '';
+  document.getElementById('r-base').value = r ? r.base : '';
+  document.getElementById('btn-del-rota').style.display = r ? 'inline-flex' : 'none';
+  document.querySelector('#modal-rota .modal-title').textContent = r ? 'Editar Rota' : 'Nova Rota';
+
+  const container = document.getElementById('stops-container');
+  container.innerHTML = '';
+  stopCount = 0;
+
+  if (r && r.stops) {
+    r.stops.forEach(s => addStop(s));
+  }
+
+  document.getElementById('modal-rota').classList.add('open');
+}
+
+function addStop(data = null) {
+  stopCount++;
+  const i = stopCount;
+  const container = document.getElementById('stops-container');
+  const div = document.createElement('div');
+  div.id = `stop-${i}`;
+  div.style.cssText = 'background:var(--gray-50);border-radius:8px;padding:10px;margin-bottom:8px;border:1px solid var(--gray-200)';
+  div.innerHTML = `
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+      <span style="font-size:12px;font-weight:600;color:var(--text-secondary)">Parada ${i}</span>
+      <button class="btn btn-danger" style="padding:2px 8px;font-size:11px" onclick="document.getElementById('stop-${i}').remove()">Remover</button>
+    </div>
+    <input class="input-field" id="stop-cidade-${i}" type="text" placeholder="Cidade" value="${data ? data.cidade : ''}" style="margin-bottom:8px">
+    <div style="display:flex;gap:8px">
+      <div style="flex:1">
+        <label class="input-label">Km da parada anterior</label>
+        <input class="input-field" id="stop-km-${i}" type="number" placeholder="0" value="${data ? data.km : ''}" style="margin-bottom:0">
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;padding-top:18px">
+        <label style="font-size:12px;font-weight:500;color:var(--text-primary)">Pernoite</label>
+        <label class="toggle">
+          <input type="checkbox" id="stop-noite-${i}" ${data && data.noite ? 'checked' : ''}>
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+    </div>
+  `;
+  container.appendChild(div);
+}
+
+function saveRota() {
+  const id = document.getElementById('edit-rota-id').value || Date.now().toString();
+  const nome = document.getElementById('r-nome').value.trim();
+  if (!nome) { toast('Informe o nome da rota'); return; }
+
+  const stops = [];
+  document.querySelectorAll('[id^="stop-cidade-"]').forEach(el => {
+    const idx = el.id.replace('stop-cidade-', '');
+    const cidade = el.value.trim();
+    if (!cidade) return;
+    stops.push({
+      cidade,
+      km: +document.getElementById(`stop-km-${idx}`).value || 0,
+      noite: document.getElementById(`stop-noite-${idx}`).checked
+    });
+  });
+
+  const rota = {
+    id,
+    nome,
+    base: document.getElementById('r-base').value.trim(),
+    stops
+  };
+
+  const idx = state.rotas.findIndex(r => r.id === id);
+  if (idx >= 0) state.rotas[idx] = rota;
+  else state.rotas.push(rota);
+
+  save();
+  closeModal('modal-rota');
+  renderRotas();
+  toast(idx >= 0 ? 'Rota atualizada ✓' : 'Rota adicionada ✓');
+}
+
+function deleteRota() {
+  const id = document.getElementById('edit-rota-id').value;
+  if (!confirm('Excluir esta rota?')) return;
+  state.rotas = state.rotas.filter(r => r.id !== id);
+  // Desassociar clientes
+  state.clientes.forEach(c => { if (c.rotaId === id) c.rotaId = null; });
+  save();
+  closeModal('modal-rota');
+  renderRotas();
+  toast('Rota excluída');
+}
+
+// ─── MODAL ───
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+}
+document.querySelectorAll('.modal-overlay').forEach(m => {
+  m.addEventListener('click', e => { if (e.target === m) m.classList.remove('open'); });
+});
+
+// ─── NAVIGATION ───
+function goPage(name, btn) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  btn.classList.add('active');
+
+  if (name === 'clientes') renderClientes();
+  if (name === 'rotas') renderRotas();
+  if (name === 'painel') renderPainel();
+}
+
+// ─── FORMAT ───
+function fmt(v) {
+  return 'R$ ' + Math.abs(v).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+function fmtShort(v) {
+  const abs = Math.abs(v);
+  const sign = v < 0 ? '-' : '';
+  if (abs >= 1000) return sign + 'R$ ' + (abs/1000).toFixed(1).replace('.',',') + 'k';
+  return sign + 'R$ ' + abs.toFixed(0);
+}
+function fmtKm(v) {
+  return 'R$ ' + v.toFixed(3).replace('.', ',') + '/km';
+}
+
+// ─── TOAST ───
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 2200);
+}
+
+// ─── INIT ───
+load();
+</script>
+
+<!-- PWA Inline Service Worker -->
+<script>
+if ('serviceWorker' in navigator) {
+  const swCode = `
+const CACHE='consultoria-agro-v1';
+const ASSETS=[location.href];
+self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS))));
+self.addEventListener('fetch',e=>e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request))));
+`;
+  const blob = new Blob([swCode], {type:'application/javascript'});
+  const url = URL.createObjectURL(blob);
+  navigator.serviceWorker.register(url).catch(()=>{});
+}
+</script>
+</body>
+</html>
