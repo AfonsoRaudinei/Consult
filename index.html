@@ -215,7 +215,11 @@ input[type=number]::-webkit-inner-spin-button { -webkit-appearance: none; }
 .stop-content { flex: 1; }
 .stop-city { font-size: 13px; font-weight: 600; color: var(--text-primary); }
 .stop-detail { font-size: 11px; color: var(--text-muted); }
-.stop-km-badge { font-size: 10px; color: var(--text-secondary); background: var(--gray-100); padding: 1px 6px; border-radius: 10px; align-self: flex-start; margin-top: 3px; }
+.stop-km-badges { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 3px; }
+.stop-km-badge { font-size: 10px; color: var(--text-secondary); background: var(--gray-100); padding: 1px 6px; border-radius: 10px; }
+.stop-km-badge.terra { background: #F3E5D8; color: #8D5524; }
+.stop-km-badge.asfalto { background: var(--blue-light); color: var(--blue-samsung); }
+.stop-ref { font-size: 10px; color: var(--blue-samsung); margin-top: 2px; }
 
 /* ── BUTTONS ── */
 .btn {
@@ -592,8 +596,24 @@ function load() {
   if (saved) {
     try { state = { ...state, ...JSON.parse(saved) }; } catch(e) {}
   }
+  migrateStopsKm();
   applyParamsToUI();
   renderSojaBanner();
+}
+
+// Migra rotas antigas (stop.km único) para o novo formato kmAsfalto/kmTerra
+function migrateStopsKm() {
+  let changed = false;
+  state.rotas.forEach(r => {
+    (r.stops || []).forEach(s => {
+      if (s.kmAsfalto === undefined || s.kmTerra === undefined) {
+        s.kmAsfalto = s.km || 0;
+        s.kmTerra = 0;
+        changed = true;
+      }
+    });
+  });
+  if (changed) save();
 }
 
 function save() {
@@ -665,6 +685,11 @@ function custoPorKm() {
   return combustivel + p.manutencao + seguroKm;
 }
 
+// Soma km de uma parada (asfalto + terra)
+function stopKmTotal(s) {
+  return (s.kmAsfalto || 0) + (s.kmTerra || 0);
+}
+
 // ─── CALC CLIENTE ───
 function calcCliente(c) {
   const p = state.params;
@@ -673,7 +698,7 @@ function calcCliente(c) {
   // km da rota ÷ clientes da rota ponderado por área
   let kmRateado = 0;
   if (rota) {
-    const totalKm = rota.stops.reduce((s, st) => s + (st.km || 0), 0) * 2; // ida+volta
+    const totalKm = rota.stops.reduce((s, st) => s + stopKmTotal(st), 0) * 2; // ida+volta
     const clientesRota = state.clientes.filter(cl => cl.rotaId === rota.id);
     const totalHaRota = clientesRota.reduce((s, cl) => s + (cl.area || 0), 0);
     const pesoProporcional = totalHaRota > 0 ? (c.area || 0) / totalHaRota : 0;
@@ -786,12 +811,18 @@ function renderRotas() {
   empty.style.display = 'none';
 
   state.rotas.forEach(r => {
-    const totalKm = r.stops.reduce((s, st) => s + (st.km || 0), 0);
+    const totalKm = r.stops.reduce((s, st) => s + stopKmTotal(st), 0);
+    const totalAsfalto = r.stops.reduce((s, st) => s + (st.kmAsfalto || 0), 0);
+    const totalTerra = r.stops.reduce((s, st) => s + (st.kmTerra || 0), 0);
     const noites = r.stops.filter(s => s.noite).length;
     const clientesRota = state.clientes.filter(c => c.rotaId === r.id);
 
     const stopsHtml = r.stops.map((stop, i) => {
       const isLast = i === r.stops.length - 1;
+      const refCliente = stop.refClienteId ? state.clientes.find(c => c.id === stop.refClienteId) : null;
+      const refLabel = refCliente
+        ? `📍 A partir de ${refCliente.nome}`
+        : (i === 0 ? '' : '📍 A partir da parada anterior');
       return `
         <div class="stop-item">
           <div class="stop-line">
@@ -801,8 +832,13 @@ function renderRotas() {
           <div class="stop-content">
             <div class="stop-city">${stop.cidade}</div>
             <div class="stop-detail">${clientesRota.filter(c => c.cidade.toLowerCase().includes(stop.cidade.toLowerCase())).map(c => c.nome).join(', ') || '—'}${stop.noite ? ' · 🌙 Pernoite' : ''}</div>
+            ${refLabel ? `<div class="stop-ref">${refLabel}</div>` : ''}
+            <div class="stop-km-badges">
+              ${stop.kmAsfalto ? `<span class="stop-km-badge asfalto">🛣️ ${stop.kmAsfalto} km</span>` : ''}
+              ${stop.kmTerra ? `<span class="stop-km-badge terra">🟤 ${stop.kmTerra} km</span>` : ''}
+              ${!stop.kmAsfalto && !stop.kmTerra ? `<span class="stop-km-badge">+0 km</span>` : ''}
+            </div>
           </div>
-          <div class="stop-km-badge">+${stop.km} km</div>
         </div>`;
     }).join('');
 
@@ -812,7 +848,7 @@ function renderRotas() {
       <div class="rc-head">
         <div>
           <div class="rc-name">${r.nome}</div>
-          <div class="rc-km">📍 ${r.base} → ${totalKm * 2} km ida+volta · ${noites} noite(s)</div>
+          <div class="rc-km">📍 ${r.base} → ${totalKm * 2} km ida+volta (🛣️ ${totalAsfalto*2} · 🟤 ${totalTerra*2}) · ${noites} noite(s)</div>
         </div>
         <button class="btn btn-ghost btn-sm" onclick="openRotaModal(${JSON.stringify(r).replace(/"/g,'&quot;')})">Editar</button>
       </div>
@@ -1007,24 +1043,41 @@ function addStop(data = null) {
   const div = document.createElement('div');
   div.id = `stop-${i}`;
   div.style.cssText = 'background:var(--gray-50);border-radius:8px;padding:10px;margin-bottom:8px;border:1px solid var(--gray-200)';
+
+  // Opções de referência: parada anterior (padrão) ou outro cliente já cadastrado
+  const refOptions = state.clientes.map(c =>
+    `<option value="${c.id}" ${data && data.refClienteId === c.id ? 'selected' : ''}>${c.nome} (${c.cidade})</option>`
+  ).join('');
+
   div.innerHTML = `
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
       <span style="font-size:12px;font-weight:600;color:var(--text-secondary)">Parada ${i}</span>
       <button class="btn btn-danger" style="padding:2px 8px;font-size:11px" onclick="document.getElementById('stop-${i}').remove()">Remover</button>
     </div>
     <input class="input-field" id="stop-cidade-${i}" type="text" placeholder="Cidade" value="${data ? data.cidade : ''}" style="margin-bottom:8px">
+
+    <label class="input-label">Distância a partir de</label>
+    <select class="input-field" id="stop-ref-${i}" style="margin-bottom:8px">
+      <option value="">Parada anterior (padrão)</option>
+      ${refOptions}
+    </select>
+
     <div style="display:flex;gap:8px">
       <div style="flex:1">
-        <label class="input-label">Km da parada anterior</label>
-        <input class="input-field" id="stop-km-${i}" type="number" placeholder="0" value="${data ? data.km : ''}" style="margin-bottom:0">
+        <label class="input-label">Km asfalto</label>
+        <input class="input-field" id="stop-kmasfalto-${i}" type="number" maxlength="7" placeholder="0" value="${data ? (data.kmAsfalto ?? data.km ?? '') : ''}" style="margin-bottom:0">
       </div>
-      <div style="display:flex;align-items:center;gap:6px;padding-top:18px">
-        <label style="font-size:12px;font-weight:500;color:var(--text-primary)">Pernoite</label>
-        <label class="toggle">
-          <input type="checkbox" id="stop-noite-${i}" ${data && data.noite ? 'checked' : ''}>
-          <span class="toggle-slider"></span>
-        </label>
+      <div style="flex:1">
+        <label class="input-label">Km terra</label>
+        <input class="input-field" id="stop-kmterra-${i}" type="number" maxlength="7" placeholder="0" value="${data ? (data.kmTerra ?? '') : ''}" style="margin-bottom:0">
       </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:6px;margin-top:10px">
+      <label style="font-size:12px;font-weight:500;color:var(--text-primary)">Pernoite</label>
+      <label class="toggle">
+        <input type="checkbox" id="stop-noite-${i}" ${data && data.noite ? 'checked' : ''}>
+        <span class="toggle-slider"></span>
+      </label>
     </div>
   `;
   container.appendChild(div);
@@ -1042,8 +1095,10 @@ function saveRota() {
     if (!cidade) return;
     stops.push({
       cidade,
-      km: +document.getElementById(`stop-km-${idx}`).value || 0,
-      noite: document.getElementById(`stop-noite-${idx}`).checked
+      kmAsfalto: +document.getElementById(`stop-kmasfalto-${idx}`).value || 0,
+      kmTerra: +document.getElementById(`stop-kmterra-${idx}`).value || 0,
+      noite: document.getElementById(`stop-noite-${idx}`).checked,
+      refClienteId: document.getElementById(`stop-ref-${idx}`).value || null
     });
   });
 
